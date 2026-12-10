@@ -1,0 +1,846 @@
+================================================================================
+AUDITORIA COMPLETA — CAFEBIANOGO.COM.BR
+Café Biano — diagnóstico de marca, design, conteúdo, conversão e técnica
+================================================================================
+
+Data da análise: 09/12/2026
+Escopo: home (página id 40), header (id 128), footer (id 119), kit global (id 6),
+        assets servidos (HTML, CSS do Elementor, fontes, imagens) e destino dos links.
+Idioma: português (Brasil).
+
+
+--------------------------------------------------------------------------------
+0. MÉTODO, ESCOPO E LIMITES — LEIA ANTES
+--------------------------------------------------------------------------------
+
+Esta é uma auditoria de código e de assets servidos. A base foi:
+  - HTML completo da home (snapshot de 980 linhas);
+  - CSS do Elementor: post-6.css (tokens globais), post-40.css (home),
+    post-128.css (header), post-119.css (footer) e frontend.min.css;
+  - arquivos @font-face (Fraunces, DM Sans, Roboto Slab);
+  - metadados, dimensões, nomes e tamanhos dos arquivos de imagem;
+  - resolução dos links de saída (WhatsApp, encurtador do cardápio, vídeo de fundo).
+
+Os contrastes foram CALCULADOS pela fórmula WCAG 2.x sobre os valores hex
+declarados no CSS. Não houve captura de tela renderizada nem inspeção de pixels.
+Portanto, NÃO são julgados aqui: enquadramento real das fotos, qualidade da luz,
+composição visual ou "beleza" das imagens. A análise de imagem é limitada a
+dimensões, proporção, origem, nomes de arquivo, uso no layout e peso.
+
+Também não foram medidos Core Web Vitals em laboratório nem em campo. As
+observações de performance são qualitativas, baseadas no que a página carrega.
+
+Nenhum arquivo do site foi alterado. Este documento é apenas diagnóstico.
+
+
+--------------------------------------------------------------------------------
+1. VEREDITO EM UMA FRASE
+--------------------------------------------------------------------------------
+
+A página tem bons insumos de marca (Fraunces, verde profundo, creme), mas está
+montada como um template de agência, com falhas graves de conversão — inclusive
+uma promessa de formulário que não existe e botões com texto branco sobre amarelo
+(contraste 1,57:1) — e usa um vídeo de terceiro ("DESSERT MAKING B-ROLL VIDEO",
+de Ahmed Reda) como fundo institucional.
+
+
+--------------------------------------------------------------------------------
+2. STACK OBSERVADA
+--------------------------------------------------------------------------------
+
+  CMS:              WordPress
+  Tema:             Hello Elementor 3.4.4
+  Page builder:     Elementor 4.4.1 + Elementor Pro 3.29.2
+  Extras:           ElementsKit Lite, Joinchat (WhatsApp), Trustindex (avaliações)
+  SEO:              Yoast SEO 28.1
+  Cache:            LiteSpeed Cache (resposta com x-litespeed-cache: hit)
+  Hospedagem:       Hostinger
+  Container global: 1140 px (1024 tablet / 767 mobile)
+  Página:           id 40
+  Header:           id 128
+  Footer:           id 119
+  Kit global:       id 6
+
+
+--------------------------------------------------------------------------------
+3. SUMÁRIO EXECUTIVO — FALHAS P0 (CORRIGIR ANTES DE QUALQUER CAMPANHA)
+--------------------------------------------------------------------------------
+
+  #  FALHA                                          EVIDÊNCIA                         IMPACTO
+  -- ---------------------------------------------- --------------------------------- ------------------------------
+  1  CTAs com texto #fff sobre #F8C765               .elementor-button{color:#fff}     1,57:1 — rótulo quase invisível
+                                                    + override só de background       perda direta de cliques
+  2  Copy "Preencha os dados abaixo" sem formulário  Seção Reserva só tem título,      Promessa falsa; quebra de
+                                                    texto, divisor e botão            confiança no ponto de conversão
+  3  Vídeo de fundo é b-roll de YouTube de terceiro  oEmbed: "DESSERT MAKING B-ROLL    Autenticidade, direitos e LGPD;
+                                                    VIDEO" / Ahmed Reda               some no mobile
+  4  "Ver Cardápio" leva a um Linktree, não ao menu  tr.ee/zitSpupgSN -> linktr.ee/    Dois saltos, página de terceiro
+                                                    cafebianobistro -> Goomer         com marca alheia e possível Ads
+  5  H1 (31 px) menor que H2 (48 px) e H3 (35 px)    kit global + override 3c7e9769    Hierarquia visual invertida
+  6  Zero links tel:, mailto: e mapa                 0 ocorrências no HTML             No mobile, contato é texto morto
+  7  Sem meta description e sem schema LocalBusiness head + JSON-LD só Organization/  Perda de SEO local e rich
+                                                    WebPage/WebSite                   results para negócio físico
+  8  Header sem navegação                            post-128: só logo + telefone      Site vira rolagem linear de ~9
+                                                    não clicável                      telas, sem atalhos
+
+
+--------------------------------------------------------------------------------
+4. DIMENSÃO 1 — PRIMEIRA IMPRESSÃO, POSICIONAMENTO E "TASTE"
+--------------------------------------------------------------------------------
+
+F1.1 — O hero não diz o que o Café Biano é.
+  ONDE: H1 "Onde a Arte e o Sabor se Encontram Todos os Dias".
+  POR QUÊ: é poesia de marca, não proposta de valor. O visitante não descobre em
+    5 segundos se é cafeteria, bistrô, restaurante, espaço de eventos ou os três.
+    O próprio Linktree se descreve como "Cafeteria | Restaurante & Bistrô" — uma
+    informação que o site esconde.
+  COMO CORRIGIR: H1 factual + poético: "Café especial, bistrô e um espaço para
+    celebrar no Setor Bueno". Subhead: "Grãos selecionados, cozinha autoral e um
+    salão para encontros, eventos e boas conversas — em Goiânia."
+
+F1.2 — Assinatura visual de template.
+  ONDE: o mesmo dispositivo "card branco translúcido com borda tracejada sobre
+    foto" aparece TRÊS vezes (hero 77017f90, "Um Espaço…" 685d7c73, Reserva
+    6dadb994). O eyebrow serifado em itálico aparece SEIS vezes.
+  POR QUÊ: repetir um único truque é o sinal mais reconhecível de página montada
+    em Elementor sem sistema. O olho aprende o padrão na primeira dobra e não
+    encontra mais nada novo.
+  COMO CORRIGIR: escolher UM módulo para o card tracejado (só o hero). Nas demais
+    seções, variar: faixa de cor sólida, split editorial sem card, citação em
+    bleed. Reduzir eyebrows a 2–3 ocorrências.
+
+F1.3 — Sem navegação, a marca parece campanha, não negócio.
+  ONDE: header id 128 não tem <nav>; só logo e um icon-box "Ligue agora
+    (62) 3981-1393" que NÃO é link e está oculto no mobile.
+  POR QUÊ: quem chega por busca/Instagram não consegue ir a Cardápio, Reservas ou
+    Eventos sem rolar a página inteira. Para um negócio local, isso é atrito de
+    primeiro segundo.
+  COMO CORRIGIR: nav de 5 itens (Cardápio, Reservas, Eventos, Sobre, Contato) +
+    CTA "Reservar" à direita; header sticky com encolhimento do logo de 100 px
+    para 64 px.
+
+F1.4 — A marca muda de identidade fora do site.
+  ONDE: o Linktree oficial usa fundo #245c57 e tipografia Calistoga; o site usa
+    #285C55 e Fraunces. Header usa logo quadrado "fundos claros", footer usa logo
+    horizontal, favicon é um recorte 32x32 do wordmark horizontal.
+  POR QUÊ: três verdes levemente diferentes e três recortes de logo destroem
+    reconhecimento. O favicon de um wordmark horizontal vira um borrão ilegível
+    na aba do navegador.
+  COMO CORRIGIR: fixar UM verde (#285C55), UMA serifada (Fraunces) e criar um
+    símbolo quadrado dedicado para favicon/app icon (não recortar o wordmark).
+    Atualizar o Linktree para os mesmos tokens.
+
+F1.5 — "Nosso Valor" usa vídeo de terceiro.
+  ONDE: seção 35ce6aaa, YouTube nIjoVNkDnRA, autoplay, escondido no mobile.
+  POR QUÊ: é "DESSERT MAKING B-ROLL VIDEO", de Ahmed Reda — não é o café. Usar
+    imagem de terceiro como prova de "feito com carinho" é o oposto de prova.
+    Além disso, iframe de YouTube carrega cookies de terceiros sem consentimento
+    (LGPD) e pesa no carregamento; no mobile a seção fica sem fundo.
+  COMO CORRIGIR: substituir por vídeo próprio curto (até 6 s, até 3 MB, MP4/WebM
+    mudo) ou foto still com overlay; poster + preload="none"; se insistir no
+    YouTube, usar youtube-nocookie.com com fachada de clique.
+
+F1.6 — Excesso de ornamento serifado.
+  ONDE: seis eyebrows em Fraunces itálico 500 / 16 px.
+  POR QUÊ: o recurso deixa de ser acento e vira fórmula; reforça a leitura de
+    template.
+  COMO CORRIGIR: no máximo dois eyebrows na página, em caixa alta e com tracking,
+    ou substituir por numeração de seção (01, 02, 03).
+
+F1.7 — Prova social e localização ausentes na primeira dobra.
+  ONDE: avaliações (Trustindex) ficam no fim da página; endereço/horário só no
+    rodapé.
+  POR QUÊ: a promessa de marca não é ancorada por prova nem por localização; o
+    usuário precisa rolar muito para saber se o lugar é perto, se está aberto e
+    se é bem avaliado.
+  COMO CORRIGIR: uma linha no hero com "Aberto hoje até XXh · Setor Bueno,
+    Goiânia" + nota/reviews recentes perto do CTA.
+
+
+--------------------------------------------------------------------------------
+5. DIMENSÃO 2 — TIPOGRAFIA, HIERARQUIA E LEGIBILIDADE
+--------------------------------------------------------------------------------
+
+Tokens declarados:
+  primary   (display): Fraunces 600 / 48 px
+  secondary:           Roboto Slab 400 (aparentemente não usada)
+  text:                DM Sans 400
+  accent   (eyebrow):  Fraunces italic 500 / 16 px
+
+F2.1 — Escala invertida (o erro mais visível).
+  ONDE: H1 = 31 px (override em 3c7e9769); H2 global = 48 px; H3 "Reserva Café
+    Biano" = 35 px.
+  POR QUÊ: o título da página é menor que os títulos de seção. O leitor recebe o
+    assunto principal em voz baixa e os subtítulos em voz alta. É hierarquia de
+    template, não de conteúdo.
+  COMO CORRIGIR:
+    h1 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.05; }
+    h2 { font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.1; }
+    h3 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
+    Nunca deixar H1 abaixo de H2.
+
+F2.2 — Não existe escala tipográfica.
+  ONDE: tamanhos 16 / 30 / 31 / 35 / 48 px, sem line-height, letter-spacing ou
+    clamp definidos no kit.
+  POR QUÊ: cinco tamanhos arbitrários produzem ritmo irregular e quebras
+    imprevisíveis entre 768 e 1440 px.
+  COMO CORRIGIR: escala modular (1.25): 12/15/16/20/25/31/39/48/60; line-height
+    1.6 para corpo e 1.1 para display; clamp() nos extremos.
+
+F2.3 — Eyebrow serifado em itálico, 16 px, sem tracking.
+  ONDE: accent Fraunces italic 500 / 16 px em "Bem-Vindo Café Biano", "Quem
+    somos", "Nosso Valor", "Por que Escolher…", "Depoimentos…".
+  POR QUÊ: itálico serifado em 16 px com Title Case e sem espaçamento lê como
+    legenda decorativa, não como rótulo. Em fundo vermelho, o creme #F3EFE3 cai
+    para 4,08:1 (reprova AA em texto normal).
+  COMO CORRIGIR: eyebrow 12 px, text-transform: uppercase,
+    letter-spacing: .12em, peso 600, cor de alto contraste; no vermelho, usar
+    branco (4,69:1) ou remover o eyebrow.
+
+F2.4 — Fontes dependentes de domínio de staging.
+  ONDE: @font-face de Fraunces/DM Sans/Roboto Slab aponta para
+    mistyrose-dolphin-774443.hostingersite.com.
+  POR QUÊ: o site de produção depende de um host de teste para renderizar a
+    tipografia. Se o staging expirar, a marca troca de fonte. Além disso, são
+    3 famílias x pesos 100–900 — muito peso baixado para usar 2 pesos de 2
+    famílias (Roboto Slab nem aparece).
+  COMO CORRIGIR: auto-hospedar apenas Fraunces 600/italic 500 e DM Sans 400/700
+    em .woff2 no domínio próprio; remover Roboto Slab; font-display: swap e
+    preload só no peso do H1.
+
+F2.5 — CTA em serifada itálica.
+  ONDE: botões herdam tipografia accent (Fraunces italic 500, 16 px).
+  POR QUÊ: ação primária em itálico serifado perde urgência e legibilidade em
+    40 px de altura.
+  COMO CORRIGIR: CTA em DM Sans 700, 15–16 px, letter-spacing: .02em, sem
+    itálico; reservar Fraunces para display.
+
+F2.6 — H6 usado como rótulo visual.
+  ONDE: todos os eyebrows são <h6> e aparecem ANTES do H1 e dos H2.
+  POR QUÊ: o outline semântico começa em H6, o que confunde leitores de tela e
+    mecanismos de busca e reforça a hierarquia invertida.
+  COMO CORRIGIR: trocar eyebrows por <p class="eyebrow">; garantir ordem
+    H1 -> H2 -> H3.
+
+F2.7 — Medida de texto sem controle.
+  ONDE: --content-width: 640px em alguns blocos, mas parágrafos dentro de cards
+    podem passar de 640 px sem ch.
+  POR QUÊ: medida irregular entre seções; em telas largas, linhas longas cansam.
+  COMO CORRIGIR: max-width: 68ch no corpo; max-width: 20ch em display.
+
+
+--------------------------------------------------------------------------------
+6. DIMENSÃO 3 — COR, CONTRASTE E ATMOSFERA
+--------------------------------------------------------------------------------
+
+6.1 PALETA DECLARADA
+  --e-global-color-primary:    #285C55  (verde profundo)
+  --e-global-color-secondary:  #F8C765  (amarelo)
+  --e-global-color-text:       #7A7A7A  (cinza)
+  --e-global-color-accent:     #61CE70  (verde — NÃO usado)
+  vermelho:                    #D63648
+  creme:                       #F3EFE3
+  carvão:                      #3D3D3B
+
+6.2 TABELA DE CONTRASTE (calculado pela fórmula WCAG 2.x)
+
+  TEXTO       FUNDO       RAZÃO    SITUAÇÃO
+  ----------  ----------  -------  ------------------------------------------
+  #FFFFFF     #F8C765     1,57:1   REPROVADO — é o CTA atual
+  #7A7A7A     #F8C765     2,73:1   REPROVADO
+  #7A7A7A     #F3EFE3     3,73:1   REPROVADO
+  #F3EFE3     #D63648     4,08:1   REPROVADO em 16 px (eyebrow vermelho)
+  #7A7A7A     #FFFFFF     4,29:1   REPROVADO AA normal
+  #FFFFFF     #D63648     4,69:1   Passa (apertado)
+  #285C55     #F8C765     4,85:1   Passa AA normal
+  #3D3D3B     #F8C765     6,92:1   Passa com folga
+  #285C55     #F3EFE3     6,64:1   Passa
+  #FFFFFF     #285C55     7,63:1   Passa
+
+F3.1 — Botão branco no amarelo (P0).
+  ONDE: os 4 CTAs ("Descubra Mais" x2, "Ver Cardápio", "Reserve Agora") usam
+    #F8C765 com texto #fff, herdado do .elementor-button base.
+  POR QUÊ: 1,57:1 é ilegível para boa parte das pessoas e desconfortável para
+    todas; é o pior contraste da página justamente no elemento que precisa
+    converter.
+  COMO CORRIGIR: manter o amarelo e trocar o texto para #285C55 (4,85:1) ou
+    #3D3D3B (6,92:1). Alternativa de marca: fundo #285C55 com texto #F3EFE3
+    (6,64:1). Aplicar também em :hover, :focus e :visited.
+
+F3.2 — O token "Text" é um cinza que reprova e não é usado como corpo.
+  ONDE: --e-global-color-text: #7A7A7A; não há regra de body { color } no
+    kit/tema analisado; o cinza aparece pontualmente (hover de ícones sociais no
+    footer, borda de input) e reprova em todos os fundos claros.
+  POR QUÊ: o token declara uma intenção de texto que, se aplicada, entrega
+    4,29:1 no branco e 3,73:1 no creme. E o hover dos ícones sociais ESCURECE
+    para cinza em vez de manter contraste.
+  COMO CORRIGIR: redefinir --e-global-color-text: #3D3D3B (carvão) e usar
+    #7A7A7A só para metadados grandes; hover social em #F8C765 ou branco puro.
+
+F3.3 — Paleta fragmentada.
+  ONDE: verde #285C55, amarelo #F8C765, vermelho #D63648, creme #F3EFE3, carvão
+    #3D3D3B, cinza #7A7A7A, accent morto #61CE70, rosa #D55E971A no overlay do
+    hero e ciano #E2FFFB na borda do footer.
+  POR QUÊ: oito cores sem papéis definidos. O verde de "accent" (#61CE70) nunca
+    é usado; o vermelho só aparece no botão de newsletter (ação secundária mais
+    forte que a principal); rosa e ciano são fora da paleta.
+  COMO CORRIGIR: congelar 5 tokens com função:
+    brand    = #285C55  (superfícies de ação)
+    ink      = #3D3D3B  (texto)
+    paper    = #F3EFE3  (fundo)
+    highlight= #F8C765  (só ênfase, nunca CTA com texto claro)
+    alert    = #D63648  (só erro/destaque pontual)
+    Remover #61CE70, #D55E971A e #E2FFFB.
+
+F3.4 — Overlay do hero suja a foto.
+  ONDE: linear-gradient(135deg, #285C55 0%, #D55E971A 75%).
+  POR QUÊ: sai de verde sólido para um rosa a 10% — dois climas na mesma camada,
+    sem relação com a paleta.
+  COMO CORRIGIR: linear-gradient(135deg,
+    rgba(40,92,85,.85) 0%, rgba(40,92,85,.55) 60%, rgba(61,61,59,.45) 100%).
+
+F3.5 — Amarelo em bloco inteiro sem função.
+  ONDE: seção "Favoritos" com background: #F8C765 de ponta a ponta.
+  POR QUÊ: o amarelo é o acento mais forte da marca e é gasto como fundo de uma
+    seção de portfólio, enquanto as ações usam o mesmo amarelo. A cor não
+    distingue nada.
+  COMO CORRIGIR: fundo creme #F3EFE3; amarelo apenas em selo/linha/underline;
+    ações em verde.
+
+F3.6 — Vermelho subutilizado e mal posicionado.
+  ONDE: #D63648 aparece no botão "Assinar" do rodapé, enquanto as ações
+    principais usam amarelo.
+  POR QUÊ: a cor de maior energia da interface está na ação menos importante.
+  COMO CORRIGIR: reservar o vermelho para alertas e para o CTA de newsletter,
+    se ele for prioridade; caso contrário, neutralizar.
+
+F3.7 — Verde da marca divergente no Linktree.
+  ONDE: site #285C55 vs Linktree #245c57.
+  POR QUÊ: a dois cliques do site, a marca muda de tom.
+  COMO CORRIGIR: unificar em #285C55 em todos os pontos de contato.
+
+
+--------------------------------------------------------------------------------
+7. DIMENSÃO 4 — LAYOUT, GRID, ESPAÇAMENTO E RITMO
+--------------------------------------------------------------------------------
+
+F4.1 — Vazio de 336 px na Reserva.
+  ONDE: card 6dadb994 com margin-top: 8em; margin-bottom: 21em
+    (21em ≈ 336 px a 16 px).
+  POR QUÊ: cria um buraco entre o card e a seção seguinte; no tablet os em
+    permanecem. Parece seção quebrada ou conteúdo faltando.
+  COMO CORRIGIR: margin: 0; padding-block: clamp(4rem, 8vw, 7rem) na seção;
+    ritmo vertical em escala de 8 pt (64/80/96/128).
+
+F4.2 — Três cards brancos tracejados sobre foto.
+  ONDE: hero, "Um Espaço…" (685d7c73, card 45%) e Reserva.
+  POR QUÊ: repetição do mesmo módulo em três contextos diferentes achata a
+    narrativa e denuncia o template.
+  COMO CORRIGIR: manter no hero; no "Espaço", usar texto direto sobre foto com
+    gradiente; na Reserva, painel sólido creme sem foto.
+
+F4.3 — Galeria em 4 colunas de 24% com sizes="100vw".
+  ONDE: imagens de 1440x2560, 467x700, 1709x2560 renderizadas em ~270 px de
+    largura e 400 px de altura (object-fit: cover).
+  POR QUÊ: o navegador baixa a maior variante (até 1709 px) para um thumb de
+    270 px; e o crop vertical é severo (fonte 0,56 de proporção em caixa 0,68).
+    Além do peso, corta o assunto.
+  COMO CORRIGIR: sizes="(max-width:767px) 92vw, (max-width:1024px) 45vw,
+    280px"; srcset 280/560/840; AVIF/WebP; altura 320 px no desktop;
+    object-position por imagem.
+
+F4.4 — Colagem "Sobre" com moldura vazia.
+  ONDE: produtos com object-fit: contain; height: 265px; width: 75%
+    (Hario, francesa, chai).
+  POR QUÊ: imagens quadradas dentro de caixa 265 px com contain geram faixas
+    brancas laterais/superiores e produtos pequenos e desiguais.
+  COMO CORRIGIR: recortar em 4:5, object-fit: cover, largura 100%, mesma altura
+    entre os três; ou usar aspect-ratio: 4/5.
+
+F4.5 — Footer espremido no tablet.
+  ONDE: coluna da newsletter com 40% e padding-left: 5em; no tablet
+    padding-left/right: 7em dentro de 768–1024 px.
+  POR QUÊ: 112 px de padding em cada lado deixam pouco texto útil e podem forçar
+    quebras feias.
+  COMO CORRIGIR: padding-inline: clamp(1.5rem, 5vw, 5rem); grid 2fr 1fr no
+    desktop, 1fr abaixo de 1024.
+
+F4.6 — Header frágil no mobile.
+  ONDE: logo 100 px (59 px no mobile) e coluna de 20% para o telefone oculto.
+  POR QUÊ: 94,2% + 20% estoura 100% quando o bloco de telefone deixa de ser
+    oculto; e um logo de 100 px sem nav domina a dobra.
+  COMO CORRIGIR: logo 64 px no desktop e 44 px no mobile; grid auto 1fr auto;
+    nav em drawer.
+
+F4.7 — Sem sistema de espaçamento.
+  ONDE: paddings 3em/5em/7em, margens 8em/21em, assimetria 5em esquerda /
+    1em direita.
+  POR QUÊ: cada seção tem seu próprio ritmo; a página "respira" de formas
+    diferentes a cada rolagem.
+  COMO CORRIGIR: tokens --space-1..8 (8/16/24/32/48/64/96/128) e uso exclusivo
+    deles.
+
+F4.8 — Hero 50/50 mantido no tablet.
+  ONDE: card do hero com width: 50% até 768 px.
+  POR QUÊ: em tablet, metade da tela é foto e metade é card, sem respiro.
+  COMO CORRIGIR: 50/50 só acima de 1024; entre 768 e 1024, 60/40; abaixo de 768,
+    uma coluna.
+
+
+--------------------------------------------------------------------------------
+8. DIMENSÃO 5 — COPYWRITING E CONVERSÃO (CRO)
+--------------------------------------------------------------------------------
+
+F5.1 — "Preencha os dados abaixo" e não há formulário (P0).
+  ONDE: seção Reserva: H3 "Reserva Café Biano", H2 "Reserve com Facilidade no
+    Café Biano", texto instruindo preencher dados, divisor e botão "Reserve
+    Agora" -> WhatsApp.
+  POR QUÊ: o texto promete um formulário que não existe. O usuário procura os
+    campos, não encontra e desiste — ou pior, conclui que o site está quebrado.
+    O único <form> da página é a newsletter do footer.
+  COMO CORRIGIR: ou CRIAR o formulário (nome, data, horário, pessoas, telefone,
+    ocasião) com confirmação e fallback WhatsApp; ou REESCREVER: "Reserve sua
+    mesa em segundos pelo WhatsApp — nossa equipe confirma horário e
+    disponibilidade." Nunca manter a instrução sem campos.
+
+F5.2 — "Ver Cardápio" não abre o cardápio.
+  ONDE: https://tr.ee/zitSpupgSN -> linktr.ee/cafebianobistro -> link
+    "Menu | Delivery" -> cafebiano.goomer.app.
+  POR QUÊ: dois saltos, uma página de terceiro com a marca do Linktree (e
+    recursos de publicidade do plano gratuito) e nenhuma prévia de prato/preço
+    no site. O rótulo promete cardápio e entrega um hub de links.
+  COMO CORRIGIR: embutir uma seção de cardápio (categorias + 6 itens + preços) ou
+    linkar DIRETO ao Goomer com rótulo honesto: "Ver cardápio e pedir". Se
+    mantiver o Linktree, renomear para "Todos os links".
+
+F5.3 — "Descubra Mais" leva ao WhatsApp.
+  ONDE: CTAs do hero e do "Sobre".
+  POR QUÊ: o rótulo sugere rolagem/conteúdo; o clique abre conversa. Expectativa
+    e ação divergem — clássico de abandono.
+  COMO CORRIGIR: CTA primário "Reservar mesa" (WhatsApp), secundário "Conhecer o
+    café" (âncora #sobre). Rótulo sempre descreve o destino.
+
+F5.4 — Quatro CTAs iguais e nenhum objetivo claro.
+  ONDE: "Descubra Mais", "Descubra Mais", "Ver Cardápio", "Reserve Agora" +
+    bolha Joinchat + telefone no header.
+  POR QUÊ: mesma cor, mesmo peso, destinos diferentes. Sem hierarquia, o usuário
+    escolhe a ação de menor compromisso (ou nenhuma).
+  COMO CORRIGIR: uma ação primária por tela: Reservar (verde). Secundária:
+    Cardápio (outline). Remover CTA duplicado do "Sobre"; bolha Joinchat só após
+    15 s ou 50% de scroll.
+
+F5.5 — Nada de preço, horário ou "como chegar" acima da dobra.
+  ONDE: preços não existem no site; horário e endereço ficam no footer; não há
+    mapa.
+  POR QUÊ: para um negócio local, horário e localização são as duas perguntas
+    nº 1. Escondê-las empurra o usuário para o Google (onde a informação pode
+    estar errada).
+  COMO CORRIGIR: faixa no hero: "Aberto hoje até XXh · Setor Bueno, Goiânia ·
+    Como chegar" com link para Maps; preços visíveis no cardápio.
+
+F5.6 — Prova social desatualizada e contraditória.
+  ONDE: Trustindex carrega de cdn.trustindex.io, avatares hotlink de
+    lh3.googleusercontent.com, avaliações datadas de 29/06/2025, incluindo uma
+    1★ "muito caro" visível.
+  POR QUÊ: depoimento de um ano atrás com uma crítica negativa em destaque, sem
+    resposta do proprietário, enfraquece mais do que ajuda. E o hotlink de
+    avatar é frágil.
+  COMO CORRIGIR: puxar Google Reviews ao vivo (ou atualizar o widget), exibir 3
+    avaliações recentes, responder publicamente à crítica de preço com valor
+    (origem, método, porção) e mover a prova para perto do hero.
+
+F5.7 — Contato inconsistente.
+  ONDE: site exibe (62) 3981-1393 e WhatsApp 98210-6242; e-mail
+    Contato@cafebiano.com.br em domínio diferente do site; copyright 2025.
+  POR QUÊ: telefones divergentes entre site e perfis públicos (há listagem com
+    99251-7860), e-mail de outro domínio e ano vencido sinalizam abandono.
+  COMO CORRIGIR: um número canônico para WhatsApp e um fixo claramente
+    rotulado; e-mail no domínio do site; copyright dinâmico; alinhar todos os
+    perfis.
+
+F5.8 — Copy genérica e adjetivada.
+  ONDE: "experiências inesquecíveis", "muito carinho", "sabor, cuidado e
+    excelência".
+  POR QUÊ: adjetivos sem prova não diferenciam. O que vende é especificidade:
+    origem do grão, métodos (V60, prensa), nome do chef, capacidade do salão,
+    tipos de evento.
+  COMO CORRIGIR: reescrever cada seção com um fato concreto. Ex.: "Torra semanal,
+    métodos coados e espresso com grãos de [origem]. Cozinha autoral no almoço e
+    no jantar." "Salão para até X pessoas, com [recursos] para eventos."
+
+F5.9 — "Destaque da Semana" sem semana.
+  ONDE: 3 produtos sem preço, sem data, sem vigência.
+  POR QUÊ: "da semana" sem data é claim vazio; sem preço, não converte.
+  COMO CORRIGIR: adicionar preço, período ("até domingo") e um CTA por item
+    ("Pedir no WhatsApp").
+
+F5.10 — SEO de título e descrição.
+  ONDE: <title> "Principal - Café Biano | Café Especial e Gastronomia com Arte
+    em Goiânia"</title>; SEM meta description; OG description autogerada.
+  POR QUÊ: "Principal -" é rótulo interno do WordPress; o título passa de 60
+    caracteres e trunca; sem description, o Google improvisa.
+  COMO CORRIGIR:
+    <title>Café Biano — Café Especial, Bistrô e Eventos no Setor Bueno</title>
+    description: "Café especial, bistrô e espaço de eventos no Setor Bueno,
+    Goiânia. Veja o cardápio, reserve sua mesa e planeje seu evento no Café
+    Biano." (≈150 caracteres).
+
+F5.11 — Newsletter sem proposta de valor.
+  ONDE: formulário de e-mail com botão "Assinar", no rodapé.
+  POR QUÊ: "Assinar" não diz o que a pessoa recebe; não há frequência nem
+    benefício.
+  COMO CORRIGIR: "Receba o menu da semana e a agenda de eventos. Sem spam." +
+    checkbox de consentimento + link de privacidade.
+
+
+--------------------------------------------------------------------------------
+9. DIMENSÃO 6 — IMAGEM, FOTOGRAFIA E CREDIBILIDADE
+--------------------------------------------------------------------------------
+
+Observação: não houve inspeção visual de pixels. As observações abaixo vêm de
+dimensões, proporção, nomes de arquivo, origem e uso no layout.
+
+F6.1 — B-roll de terceiro como prova institucional (P0).
+  Detalhado em F1.5: o vídeo "DESSERT MAKING B-ROLL VIDEO" não é do café.
+
+F6.2 — Fotos de produto com nomes de arquivo de terceiros.
+  ONDE: hario-kitv60-craftcoffee7.webp, Iced-Chai-Tea-Latte_4-IG.jpg,
+    francesa.webp.
+  POR QUÊ: os nomes sugerem banco de imagens/blog de receita, não ensaio no
+    café. Sem alt e sem contexto, o visitante não sabe se aquilo é servido ali.
+    Credibilidade em risco.
+  COMO CORRIGIR: ensaio próprio dos 3 itens no ambiente real (mesa, xícara, luz
+    da casa), com alt descritivo e legenda de ingredientes; se usar imagem de
+    terceiro, crédito e licença.
+
+F6.3 — Peso e variantes erradas.
+  ONDE:
+    hero        DSC9449-scaled.jpg   1600x1067  213 KB
+    sobre       txf7149-scaled.jpg   1600x2397  607 KB
+    favoritos   IMG_5494-scaled.jpg  1440x2560  470 KB
+    chai        Iced-Chai...jpg      1200x1200   64 KB
+    logo        PNG                   800x800    34 KB
+    ornamento   img1.png               425x540   50 KB
+  POR QUÊ: imagens retrato grandes servidas para metades e thumbs; sem AVIF;
+    sizes errado (100vw) força a maior variante.
+  COMO CORRIGIR: AVIF + WebP, srcset 480/960/1440, sizes real por slot,
+    width/height para evitar CLS, preload apenas na imagem do hero.
+
+F6.4 — 11 imagens com alt="" incluindo logo e fotos de conteúdo.
+  ONDE: contagem no HTML: 61 <img>, 11 com alt vazio.
+  POR QUÊ: leitores de tela perdem o conteúdo; o Google Imagens não indexa; e
+    alt vazio em foto de conteúdo é semanticamente incorreto (vazio só para
+    decorativo).
+  COMO CORRIGIR: logo alt="Café Biano"; fotos alt="Sala do Café Biano com mesas
+    de madeira e luz natural"; decorativas recebem alt="" + role="presentation"
+    apenas quando realmente decorativas.
+
+F6.5 — Favicon ilegível.
+  ONDE: cropped-01-logo-cafe-biano-horizontal-32x32.png e apple-icon 180.
+  POR QUÊ: recortar um wordmark horizontal em 32x32 produz borrão.
+  COMO CORRIGIR: símbolo quadrado dedicado (monograma "CB" ou xícara), exportado
+    em 32/180/512.
+
+F6.6 — Crop da galeria.
+  ONDE: fonte 1440x2560 (0,56) em caixa ~270x400 (0,68).
+  POR QUÊ: perde ~17% da altura e corta o assunto principal.
+  COMO CORRIGIR: object-position: center 30% por foto ou recorte editorial 4:5
+    feito no arquivo.
+
+F6.7 — Logo quadrado 800x800 no header.
+  ONDE: logo "fundos claros" 800x800 renderizado a 100 px de altura.
+  POR QUÊ: muito padding interno na arte; a marca aparece pequena e com ar
+    sobrando.
+  COMO CORRIGIR: versão do logo recortada no limite da arte; SVG quando possível.
+
+F6.8 — Logo diferente no header e no footer.
+  ONDE: header usa quadrado; footer usa horizontal.
+  POR QUÊ: a troca de lockup sem regra parece descuido.
+  COMO CORRIGIR: definir regra (símbolo no header, lockup horizontal no footer)
+    e documentar no manual de marca.
+
+
+--------------------------------------------------------------------------------
+10. DIMENSÃO 7 — INTERAÇÃO, RESPONSIVIDADE, PERFORMANCE E ACESSIBILIDADE
+--------------------------------------------------------------------------------
+
+F7.1 — Telefone, e-mail e endereço não são clicáveis.
+  ONDE: 0 href="tel:", 0 href="mailto:", 0 link de mapa no HTML.
+  POR QUÊ: no celular, tocar no telefone deveria discar. Hoje o usuário copia
+    manualmente. Isso é atrito direto de conversão.
+  COMO CORRIGIR:
+    <a href="tel:+556239811393">(62) 3981-1393</a>
+    <a href="mailto:contato@cafebiano.com.br">contato@cafebiano.com.br</a>
+    <a href="https://maps.google.com/?q=...">Como chegar</a>
+    no header, footer e bloco de ajuda.
+
+F7.2 — Alvo de toque abaixo de 44 px.
+  ONDE: .elementor-button { font-size: 15px; padding: 12px 24px } ->
+    altura ≈ 39–40 px.
+  POR QUÊ: abaixo do mínimo recomendado (44x44) para toque confortável.
+  COMO CORRIGIR: min-height: 48px; padding: 14px 28px; display: inline-flex;
+    align-items: center.
+
+F7.3 — Sem foco visível customizado e sem prefers-reduced-motion.
+  ONDE: 0 ocorrências de :focus-visible e de prefers-reduced-motion no CSS
+    analisado.
+  POR QUÊ: navegação por teclado fica sem indicador confiável; animações do
+    Elementor (fadeInUp, fadeInDown, grow) rodam mesmo para quem pediu redução
+    de movimento.
+  COMO CORRIGIR:
+    :focus-visible { outline: 3px solid #285C55; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+
+F7.4 — YouTube como fundo (LGPD + performance).
+  ONDE: iframe youtube.com/embed na seção "Nosso Valor";
+    elementor-hidden-mobile.
+  POR QUÊ: cookies de terceiros sem consentimento; ~1 MB de player; no mobile
+    a seção perde o fundo e vira bloco de texto.
+  COMO CORRIGIR: vídeo próprio ou fachada de clique; se YouTube,
+    youtube-nocookie.com + loading="lazy"; fallback background: #285C55.
+
+F7.5 — Dependências de terceiros no caminho crítico.
+  ONDE: Trustindex (cdn.trustindex.io + avatares googleusercontent), Joinchat
+    (delay 3 s), YouTube, fontes em staging.
+  POR QUÊ: quatro origens externas no carregamento; qualquer uma lenta segura a
+    página; avatares hotlink podem quebrar.
+  COMO CORRIGIR: auto-hospedar fontes e avatares; carregar Trustindex sob
+    demanda (após scroll); Joinchat só após interação; remover YouTube do first
+    load.
+
+F7.6 — Header não sticky, sem nav no scroll.
+  ONDE: post-128 sem position: sticky; nenhum menu.
+  POR QUÊ: em uma página de 9 telas, perder o acesso à navegação/CTA no scroll
+    é perda de conversão.
+  COMO CORRIGIR: header sticky com backdrop-filter, CTA "Reservar" sempre
+    visível.
+
+F7.7 — Cache existe, mas a página continua pesada.
+  ONDE: LiteSpeed Cache com x-litespeed-cache: hit; 61 <img>; fontes múltiplas;
+    iframe de vídeo.
+  POR QUÊ: cache não resolve payload. A soma de imagens grandes + 3 famílias +
+    YouTube + widgets externos domina.
+  COMO CORRIGIR: orçamento de 1,5 MB para a home; converter imagens para AVIF;
+    remover famílias não usadas; adiar widgets.
+
+F7.8 — Um acerto a preservar.
+  ONDE: há um skip link "Ir para o conteúdo" -> #content.
+  POR QUÊ: é a única affordance de teclado consistente; deve ser mantida e
+    estilizada quando focada.
+  COMO CORRIGIR: .skip-link:focus { transform: translateY(0); }
+
+F7.9 — Ordem de tabulação não verificada em tela.
+  ONDE: não foi possível inspecionar a ordem real de foco sem renderização.
+  POR QUÊ: com cards, ícones e botões dispersos, a ordem pode não seguir o
+    visual.
+  COMO CORRIGIR: testar com Tab em desktop e mobile; garantir que o skip link
+    seja o primeiro foco.
+
+
+--------------------------------------------------------------------------------
+11. DIMENSÃO 8 — ARQUITETURA DE INFORMAÇÃO, JORNADA E PRIORIDADES
+--------------------------------------------------------------------------------
+
+F8.1 — Não há arquitetura: há uma pilha de seções.
+  ONDE: ordem observada: Bem-vindo/Hero -> Sobre -> Qualidade/Valor (vídeo) ->
+    Destaque da Semana -> Espaço -> Favoritos -> Reserva -> Por que escolher ->
+    Depoimentos -> Footer/newsletter.
+  POR QUÊ: a conversão (Reserva) está na 7ª seção; o cardápio, no meio; o
+    contato, só no rodapé. O usuário precisa de ~6 rolagens para agir.
+  COMO CORRIGIR: ordem orientada a intenção: Hero com CTA -> Cardápio (resumo +
+    link) -> Reservas (formulário) -> Eventos -> Sobre/Valor -> Prova social ->
+    Localização/horário -> Footer.
+
+F8.2 — Outline semântico quebrado.
+  ONDE:
+    H6 "Bem-Vindo Café Biano"
+    H1 "Onde a Arte e o Sabor se Encontram Todos os Dias"
+    H6 "Quem somos"
+    H2 "Transformamos encontros em experiências inesquecíveis no Café Biano"
+    H6 "Nosso Valor"
+    H2 "Feito com os melhores ingredientes e muito carinho"
+    H2 "Destaque da Semana"
+    H2 "Um Espaço para Sentir, Compartilhar e Celebrar"
+    H2 "Favoritos do Café Biano"
+    H3 "Reserva Café Biano"
+    H2 "Reserve com Facilidade no Café Biano"
+    H6 "Por que Escolher o Café Biano?"
+    H2 "Criamos experiências únicas com sabor, cuidado e excelência."
+    H6 "Depoimentos e Avaliações de Clientes"
+    H2 "As experiências no Café Biano contadas por quem viveu momentos
+        especiais conosco."
+  POR QUÊ: H6 antes do H1; H3 antes do H2. Leitores de tela e o Google leem um
+    sumário fora de ordem; reforça a hierarquia visual invertida.
+  COMO CORRIGIR: H1 único no hero; H2 por seção; H3 só dentro de H2; eyebrows
+    como <p>.
+
+F8.3 — Duas rotas de conversão competindo.
+  ONDE: WhatsApp (5 links) vs Linktree -> Goomer/iFood/Luiza Gourmet.
+  POR QUÊ: o usuário não sabe se reserva, pede delivery ou fala com alguém. Cada
+    caminho tem atrito e marca diferente.
+  COMO CORRIGIR: definir jornada primária (reserva/visita) e secundária
+    (delivery). Delivery com CTA próprio "Pedir delivery" e escolha clara de
+    plataforma; reserva com formulário.
+
+F8.4 — "Eventos" é promessa sem porta.
+  ONDE: o texto menciona "planejar um evento" e o espaço cultural, mas não há
+    seção de eventos, capacidade, recursos nem formulário.
+  POR QUÊ: é provavelmente a linha de maior ticket (eventos) e está escondida
+    atrás de um WhatsApp genérico.
+  COMO CORRIGIR: seção "Eventos" com capacidade, formatos (aniversário,
+    corporativo, lançamento), 3 fotos, depoimento e formulário curto (data,
+    pessoas, tipo) -> WhatsApp com mensagem pré-preenchida.
+
+F8.5 — Intenção local não é atendida.
+  ONDE: sem mapa, sem embed, sem bloco de horário; endereço só como texto no
+    footer.
+  POR QUÊ: "café no Setor Bueno" é a busca real; a página não responde horário,
+    estacionamento ou acesso.
+  COMO CORRIGIR: bloco "Onde estamos" com mapa lazy, horário por dia,
+    estacionamento e acessibilidade; schema Restaurant/CafeOrCoffeeShop com
+    address, geo, openingHoursSpecification, priceRange, sameAs, menu.
+
+F8.6 — Rodapé é o único hub de contato, e é passivo.
+  ONDE: newsletter 40%, endereço/telefone/e-mail como texto, ícones sociais com
+    hover cinza.
+  POR QUÊ: o rodapé deveria fechar a jornada com ações; hoje é um bloco
+    institucional sem clique.
+  COMO CORRIGIR: três colunas acionáveis (Reservar/Cardápio/Eventos |
+    Endereço+mapa+horário | Contato com tel/mailto/WhatsApp) + newsletter com
+    checkbox de consentimento e link de privacidade.
+
+F8.7 — Newsletter sem proposta nem consentimento.
+  ONDE: formulário de e-mail "Assinar", sem texto de valor, sem checkbox LGPD,
+    sem link de política.
+  POR QUÊ: baixa conversão e risco de compliance.
+  COMO CORRIGIR: "Receba o menu da semana e a agenda de eventos. Sem spam." +
+    checkbox "Concordo com a Política de Privacidade" + link.
+
+F8.8 — Falta de âncoras internas.
+  ONDE: não há navegação por seção, apesar de ser uma one-page longa.
+  POR QUÊ: o usuário não consegue pular para o que quer.
+  COMO CORRIGIR: ids nas seções (#cardapio, #reservas, #eventos, #sobre,
+    #contato) e nav com âncoras suaves.
+
+
+--------------------------------------------------------------------------------
+12. PLANO DE CORREÇÃO PRIORIZADO
+--------------------------------------------------------------------------------
+
+P0 — ESTA SEMANA (quebra de confiança/conversão)
+  1. Contraste dos CTAs: color: #285C55 no amarelo (ou verde com creme).
+  2. Remover "Preencha os dados abaixo" ou criar o formulário de reserva.
+  3. Trocar o vídeo de terceiro por mídia própria ou still.
+  4. Link de cardápio direto ao Goomer (ou embutir cardápio) e renomear o CTA.
+  5. tel:/mailto:/mapa no header e footer.
+
+P1 — PRÓXIMAS DUAS SEMANAS (estrutura e SEO)
+  6. Corrigir escala (H1 >= H2), line-height, tracking de eyebrow; remover
+     H6-como-eyebrow.
+  7. Nav + header sticky; meta description; schema Restaurant com horário/geo.
+  8. Auto-hospedar fontes; remover Roboto Slab e pesos não usados.
+  9. alt em todas as imagens de conteúdo; favicon dedicado.
+ 10. Prova social recente e resposta à crítica; horário/endereço acima da dobra.
+
+P2 — BACKLOG DE QUALIDADE
+ 11. Consolidar paleta em 5 tokens; remover accent morto e cores fora da paleta.
+ 12. Substituir as 3 repetições de card tracejado por 3 módulos distintos.
+ 13. Eliminar margin-bottom: 21em; adotar escala de 8 pt.
+ 14. srcset/sizes/AVIF; orçamento de 1,5 MB.
+ 15. :focus-visible, prefers-reduced-motion, alvos >= 48 px.
+ 16. Reescrever copy com fatos (origem, métodos, capacidade, preços).
+ 17. Unificar identidade site <-> Linktree (#285C55 + Fraunces) e telefone.
+
+
+--------------------------------------------------------------------------------
+13. ANEXO — EVIDÊNCIAS RÁPIDAS
+--------------------------------------------------------------------------------
+
+TOKENS DE COR
+  primary    #285C55
+  secondary  #F8C765
+  text       #7A7A7A
+  accent     #61CE70 (morto)
+  vermelho   #D63648
+  creme      #F3EFE3
+  carvão     #3D3D3B
+
+BOTÃO BASE (frontend.min.css)
+  .elementor-button {
+    background-color: #69727d;
+    border-radius: 3px;
+    color: #fff;
+    font-size: 15px;
+    padding: 12px 24px;
+  }
+  Os CTAs sobrescrevem apenas o background para #F8C765.
+
+CONTAGENS NO HTML
+  61 <img>, 11 com alt=""
+  50 href
+  5 links WhatsApp
+  0 href="tel:"
+  0 href="mailto:"
+  0 links de mapa
+  1 <form> (newsletter)
+  0 :focus-visible
+  0 prefers-reduced-motion
+
+ASSETS (dimensão / peso)
+  DSC9449-scaled.jpg    1600x1067  213 KB
+  txf7149-scaled.jpg    1600x2397  607 KB
+  IMG_5494-scaled.jpg   1440x2560  470 KB
+  unnamed-3.webp        (fundo do card de reserva)
+  Iced-Chai...jpg       1200x1200   64 KB
+  logo PNG               800x800    34 KB
+  img1.png               425x540    50 KB
+  hario...webp           55 KB
+  francesa.webp
+
+TERCEIROS
+  YouTube   nIjoVNkDnRA — "DESSERT MAKING B-ROLL VIDEO" (Ahmed Reda)
+  Linktree  cafebianobistro — tema #245c57, Calistoga
+  Menu      tr.ee/zitSpupgSN -> linktr.ee/cafebianobistro ->
+            cafebiano.goomer.app
+  Reviews   cdn.trustindex.io + lh3.googleusercontent.com
+  Chat      Joinchat (delay 3 s)
+  Fontes    mistyrose-dolphin-774443.hostingersite.com
+
+NEGÓCIO
+  Endereço: Setor Bueno, Goiânia (via link iFood)
+  WhatsApp: 5562982106242
+  Fixo:     (62) 3981-1393
+  E-mail:   Contato@cafebiano.com.br (domínio distinto do site)
+  Copyright no rodapé: 2025
+
+LINKS DE SAÍDA OBSERVADOS
+  - CTAs para api.whatsapp.com (múltiplos)
+  - "Ver Cardápio" para tr.ee/zitSpupgSN
+  - Instagram, Threads, iFood, Goomer, Luiza Gourmet (via Linktree)
+  - Newsletter (forms)
+  - Skip link para #content
+
+
+--------------------------------------------------------------------------------
+14. O QUE ESTÁ CORRETO (FACTUAL, SEM ELOGIO VAZIO)
+--------------------------------------------------------------------------------
+
+  - Existe apenas um <h1> na página (correto), embora ele não seja o primeiro
+    heading do documento.
+  - Há um skip link funcional para #content.
+  - O LiteSpeed Cache está ativo (resposta hit).
+  - O verde #285C55 com creme #F3EFE3 tem 6,64:1 e é uma combinação de marca
+    forte e acessível.
+  - O botão de newsletter em #D63648 com branco tem 4,69:1 (passa AA, embora
+    apertado).
+  - A paleta tem uma intenção clara (verde + creme + amarelo) que só precisa ser
+    consolidada e usada com papéis definidos.
+  - A escolha de Fraunces + DM Sans é coerente com um café/bistrô autoral;
+    o problema é a aplicação (escala, pesos, origem das fontes), não a escolha.
+
+
+================================================================================
+FIM DO DIAGNÓSTICO
+================================================================================

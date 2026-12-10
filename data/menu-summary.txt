@@ -1,0 +1,205 @@
+Cafeteria (19)
+  2215407	R$ 10,90	Café Espresso
+  2215412	R$ 17,50	Café Espresso Duplo
+  2215481	R$ 11,50	Café Macchiato
+  2544405	R$ 21,90	* Café Biano
+  2215416	R$ 21,50	Cappuccino da Casa
+  2215426	R$ 20,50	Cappuccino Italiano
+  2215456	R$ 25,90	Cappuccino de Nutella
+  2356723	R$ 20,50	Cappuccino Zero Lactose [zero-lactose]
+  2215472	R$ 23,00	Café Mocha
+  2215466	R$ 18,50	Café Latte
+  2215490	R$ 17,90	Café Mochaccino
+  2215485	R$ 23,00	Café Affogato
+  2215438	R$ 29,90	Iced Cappuccino
+  11208684	R$ 20,00	COFFEE ORANGE
+  2288771	R$ 24,00	* Iced Latte
+  2215444	R$ 17,00	Espresso Tônica
+  2215453	R$ 31,50	Frapês
+  2215462	R$ 21,90	Chocon'up
+  10312075	R$ 9,90	CAFÉ DESCAFEINADO
+
+Cafés especiais · métodos e grãos (2)
+  2215527	R$ 21,90	Prensa Francesa
+  2215540	R$ 17,90	Hario V60
+
+Combos Café Biano (6)
+  8574373	R$ 57,50	* Star Platinum [sem-gluten, zero-lactose, fit-low-carb]
+  2105902	R$ 49,50	"Feeling Good"
+  2106145	R$ 51,90	"Summertime"
+  2106352	R$ 56,00	"Love Street"
+  2106700	R$ 47,00	"Miss You"
+  2106785	R$ 51,90	"Come Together"
+
+Panquecas (3)
+  2345305	R$ 38,90	Panqueca de Carne Seca com Banana da Terra
+  2345309	R$ 35,90	Panqueca de Frango com Catupiry
+  2345312	R$ 42,90	Panqueca de Presunto Parma e Queijo Branco
+
+Waffles (5)
+  2345293	R$ 31,00	* Waffle com Nutella e Morango
+  2345294	R$ 27,50	Waffle com Banana + Queijo + Mel + Canela
+  2356720	R$ 31,00	Waffle com Nutella e Sorvete
+  2345303	R$ 27,50	Waffle com Salada de Frutas
+  2345295	R$ 29,90	Waffe com Ovo + Queijo + Bacon
+
+Toasts e misto quente (2)
+  2345361	R$ 26,90	Escolha seu Toast
+  2345363	R$ 20,00	Escolha seu Misto Quente
+
+Tapiocas (2)
+  2288717	R$ 30,50	Escolha sua Tapioca
+  2917828	R$ 18,50	Tapioca Amanteigada
+
+Cuscuz (2)
+  2345397	R$ 34,50	Cuscuz Recheado com Carne Seca e Queijo
+  2345403	R$ 23,00	Cuscuz com Manteiga de Leite
+
+Omeletes (2)
+  2241242	R$ 28,90	Omeletes
+  2753942	R$ 20,90	Ovos Mexidos + Queijo +Bacon
+
+Crepes (1)
+  2241090	R$ 36,50	Crepe Francês
+
+Quiches (1)
+  2288757	R$ 13,90	Escolha o sabor do seu Quiche
+
+Culinária saudável · low carb e zero lactose (8)
+  12941014	R$ 40,90	Combo Healthy Low carb [sem-gluten, zero-lactose, fit-low-carb]
+  12948886	R$ 42,90	Combo Tasty [zero-lactose, fit-low-carb]
+  12882112	R$ 27,90	Escondidinho de Carne seca com Mandioca [sem-gluten, zero-lactose, fit-low-carb]
+  12882119	R$ 27,90	Escondidinho de Carne seca com Abóbora [sem-gluten, zero-lactose, fit-low-carb]
+  12877568	R$ 24,80	Torta de frango [sem-gluten, zero-lactose, fit-low-carb]
+  12907601	R$ 27,90	Quibe Low Carb [zero-lactose, fit-low-carb]
+  10198522	R$ 24,00	Esfiha de frango FIT [sem-gluten, zero-lactose, fit-low-carb]
+  10198520	R$ 24,00	Esfiha carne FIT [sem-gluten, zero-lactose, fit-low-carb]
+
+Confeitaria saudável (13)
+  12877898	R$ 17,80	Amor Perfeito de Brownie [sem-gluten, zero-lactose]
+  12877902	R$ 17,80	Amor Perfeito de Uva [sem-gluten, zero-lactose]
+  12877905	R$ 17,80	Amor Perfeito de Morango [sem-gluten, zero-lactose]
+  12877467	R$ 38,50	Fatia de torta Leitinho brigadeiro e morango [sem-gluten, zero-lactose]
+  12917481	R$ 19,90	Rocambole de Prestígio [zero-lactose]
+  12907367	R$ 12,00	Brigadeiro Low Carb [zero-lactose, fit-low-carb]
+  12877483	R$ 11,90	Trufa de brigadeiro [sem-gluten, zero-lactose]
+  12877474	R$ 14,90	Bombom de morango [sem-gluten, zero-lactose]
+  12877478	R$ 14,90	Bombom de uva [sem-gluten, zero-lactose]
+  12877494	R$ 18,50	Brownie Chocolate 70% [sem-gluten, zero-lactose]
+  12908922	R$ 14,90	Bombom de Maracujá [zero-lactose]
+  12908929	R$ 14,90	Bombom de Abacaxi [zero-lactose]
+  12940992	R$ 38,50	Fatia de Torta Red Velvet [zero-lactose]
+
+Pratos especiais (11)
+  3931682	R$ 109,90	Risoto de Filet
+  2106906	R$ 64,50	Fettuccine ao Molho Funghi com Tiras de Filet
+  2106940	R$ 56,50	Fettuccine ao Molho Alfredo com Frango e Bacon
+  2106913	R$ 45,50	Fettuccine ao Molho Alfredo Vegetariano
+  2106973	R$ 88,50	Picanha Grelhada com Arroz Biro Biro
+  2107031	R$ 54,90	Parmegiana de Frango com Arroz Piamontese
+  4198459	R$ 109,90	Salmão com Legumes Salteados
+  3360543	R$ 39,50	Caesar Salad
+  8479128	R$ 51,50	Filé de tilápia com purê de kabotiá
+  8479225	R$ 59,90	Risoto de pequi
+  8480353	R$ 77,90	Parmegiana de filé mignon com risoto de parmesão
+
+Almoços · pratos executivos (1)
+  2345328	R$ 45,90	Prato Executivo
+
+Hambúrguer artesanal, batata frita e sanduíches (17)
+  2107819	R$ 35,50	* Debussy
+  2107834	R$ 36,90	Vivaldi
+  2356757	R$ 41,00	Vivaldi Duplo
+  2356769	R$ 45,90	Bach
+  2356770	R$ 44,00	Amadeus
+  2356780	R$ 44,90	Beethoven
+  2356777	R$ 49,50	Beethoven Duplo
+  2356790	R$ 50,50	Combo Debussy
+  2356799	R$ 50,50	Combo Vivaldi
+  2356785	R$ 57,50	Combo Vivaldi Duplo
+  2356795	R$ 58,50	Combo Bach
+  2356815	R$ 54,00	Combo Amadeus
+  2356818	R$ 52,90	Combo Beethoven
+  2356807	R$ 58,50	Combo Beethoven Duplo
+  2356829	R$ 19,90	Batata Frita 300 g
+  2356833	R$ 26,50	Batata Rústica 300 g
+  2356834	R$ 4,90	Molho de Ervas
+
+Quitandas (8)
+  9961410	R$ 25,00	PORÇÃO DE BROA
+  2356858	R$ 25,00	Porção de Pão de Queijo
+  2356861	R$ 25,00	Porção Biscoito de Queijo
+  2356859	R$ 20,90	Croissant
+  2356864	R$ 11,50	Bolo do Dia
+  11729309	R$ 11,90	ENROLADINHO ROMEU E JULIETA
+  3672763	R$ 11,90	Enroladinho de Queijo
+  4025358	R$ 11,90	Enroladinho de Salsicha
+
+Sobremesas (18)
+  2356719	R$ 17,50	Salada de Frutas
+  2356681	R$ 15,90	Pudim de Leite Condensado
+  12744888	R$ 14,00	Pão de Mel
+  12722976	R$ 12,00	Mané Pelado
+  9836732	R$ 25,90	STRUDEL DE MAÇÃ
+  2356675	R$ 19,50	Palha Italiana
+  2356673	R$ 19,50	Cone de Brigadeiro
+  12512871	R$ 16,00	COOKIE
+  12676657	R$ 18,00	COOKIE RECHEADO
+  12737382	R$ 34,90	Floresta Negra
+  9703507	R$ 29,90	Torta Limão com Merengue Italiano
+  2356683	R$ 29,90	Torta Suíça
+  2356689	R$ 29,90	Torta Nobre
+  3437571	R$ 40,90	Torta de Nozes Caramelizada com Figo
+  2974702	R$ 29,90	Torta Banoffe
+  2776741	R$ 34,50	* CHEESECAKE
+  5216057	R$ 20,00	BROWNIE
+  2356742	R$ 24,00	Brownie com Sorvete
+
+Sucos, cremes e outras bebidas (17)
+  9098066	R$ 11,50	Suco honest
+  2288804	R$ 12,50	Escolha seu Suco de 300 ml
+  2288902	R$ 20,50	Escolha seu Suco de 500 ml
+  4748960	R$ 22,90	Suco de Uva Integral - 300 ml
+  2345339	R$ 18,90	Escolha Seu Creme 300 ml
+  2345340	R$ 24,50	Escolha Seu Creme 500 ml
+  2542696	R$ 25,50	Detox 300 ml
+  2543087	R$ 22,90	Vitamina 300 ML
+  2345341	R$ 9,90	Água Sem Gás
+  2345342	R$ 9,90	Água com Gás
+  2345377	R$ 9,90	Coca-Cola Lata
+  2345379	R$ 9,90	Coca-Cola Zero Lata
+  11164530	R$ 14,90	RED BULL 250ML
+  2345382	R$ 9,90	Guaraná Lata
+  2345384	R$ 9,90	Guaraná Zero Lata
+  2345387	R$ 9,90	Soda Lata
+  2345378	R$ 9,90	Fanta Lata
+
+Soda italiana (1)
+  2215497	R$ 16,90	Soda Italiana
+
+Chás (1)
+  2345337	R$ 17,50	Chá Matte Gelado com Limão
+
+Cervejas, drinks, vinhos e espumantes (8)
+  2345356	R$ 23,40	Mimosa [18+]
+  2104849	R$ 12,00	Heineken 330ml [18+]
+  9725794	R$ 14,90	COLUMBINA COLD BREW LAGER [18+]
+  9725800	R$ 14,90	COLUMBINA COZUMEL [18+]
+  9725805	R$ 13,90	COLUMBINA SESSION IPA [18+]
+  5554770	R$ 35,90	Strawberry Fields [18+]
+  5554780	R$ 31,08	AppleTini [18+]
+  5725853	R$ 31,08	Gin Tônica [18+]
+
+Carta de vinhos e espumantes (6)
+  4816534	R$ 24,00	Espumante Monte Paschoal Rosé 187 ML [18+]
+  4708654	R$ 170,00	Espumante Durbanville Hills [18+]
+  4708808	R$ 155,00	Espumante Monte Paschoal Dedicato Brut Champnoise [18+]
+  9203473	R$ 85,00	VINHO TINTO - GATÃO
+  10148390	R$ 24,00	ESPUMANTE MONTE PASCHOAL ICE 187ML [18+]
+  10312099	R$ 62,00	VINHO TINTO CAIADO 375ML
+
+Novidades (1)
+  12642853	R$ 5,49	IOGURTE ZERO LACTOSE,ZERO GLUTEN E SEM AÇUCAR [zero-lactose, fit-low-carb]
+
+Espaço e eventos (1)
+  2575324	R$ 120,00	Sessão de Fotos
